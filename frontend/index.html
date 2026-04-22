@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudDrive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">CLOUD<span>/</span>DRIVE</div>
+    <div class="breadcrumb" id="breadcrumb">
+      <span class="bc-item active" data-id="">~ root</span>
+    </div>
+    <div class="header-actions">
+      <input type="text" class="inline-input" id="folderNameInput" placeholder="folder name..." style="display:none">
+      <button class="btn" id="btnConfirmFolder" style="display:none">ok</button>
+      <button class="btn" id="btnNewFolder">+ folder</button>
+      <button class="btn primary" id="btnUpload">↑ upload</button>
+      <input type="file" id="fileInput" multiple hidden>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sec-label">Navigation</div>
+      <div id="folderTree"></div>
+    </aside>
+
+    <main class="content" id="content">
+      <div class="drop-overlay" id="dropOverlay">drop files to upload</div>
+
+      <div class="toolbar">
+        <span style="font-size:11px;color:var(--dim)" id="toolbarInfo">loading...</span>
+        <div class="progress-bar-wrap" id="progressWrap" style="display:none;width:140px;">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <span class="toolbar-info" id="uploadStatus"></span>
+      </div>
+
+      <div class="file-grid" id="fileGrid"></div>
+    </main>
+  </div>
+
+  <div class="status-bar">
+    <span id="sb-files">files: 0</span>
+    <span id="sb-folders">folders: 0</span>
+    <span id="sb-size">size: —</span>
+    <span style="margin-left:auto" id="sb-path">/ root</span>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-box">
+    <div class="modal-header">
+      <span id="modalTitle">—</span>
+      <button id="modalClose">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="btn primary" id="modalDownload">↓ download</button>
+      <button class="btn danger" id="modalDelete">✕ delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

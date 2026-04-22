@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.env
+.venv
+venv/
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/drive.db
+*.log
+.DS_Store
